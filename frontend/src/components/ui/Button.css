@@ -1,0 +1,16 @@
+.btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+.btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
