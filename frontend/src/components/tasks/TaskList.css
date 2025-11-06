@@ -1,0 +1,31 @@
+.task-list {
+  background: var(--bg-800);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.task-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.task-list-header h2 {
+  font-size: 1.3rem;
+  color: var(--accent);
+  text-transform: capitalize;
+}
+
+.task-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem 0;
+}

@@ -1,52 +1,99 @@
-import React from "react";
-import { useAuth } from "../contexts/AuthContext";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import Sidebar from "../components/layout/Sidebar";
+import Header from "../components/layout/Header";
+import TaskCard from "../components/tasks/TaskCard";
+import TaskList from "../components/tasks/TaskList";
+import AddTaskModal from "../components/tasks/AddTaskModal";
+import { useTasks } from "../contexts/TaskContext";
+import { TASK_CATEGORIES } from "../utils/constants";
+import "./DashboardPage.css";
 
 export default function DashboardPage() {
-  const { logout, user } = useAuth();
-  const navigate = useNavigate();
+  const {
+    tasksSummary,
+    fetchSummary,
+    fetchTasks,
+    tasks,
+    loading,
+    range,
+  } = useTasks();
 
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
+  const [viewCategory, setViewCategory] = useState(null);
+  const [showModal, setShowModal] = useState(false);
+
+  useEffect(() => {
+  if (!tasksSummary.length) {
+    fetchSummary("daily");
+  }
+}, [fetchSummary, tasksSummary.length]);
+;
+
+  const handleCardClick = async (categoryKey) => {
+    setViewCategory(categoryKey);
+    await fetchTasks({ category: categoryKey });
+  };
+
+  const handleAddTask = () => {
+    setShowModal(true);
+  };
+
+  const handleTaskAdded = async () => {
+    // Refresh both views after adding new task
+    await fetchSummary(range);
+    if (viewCategory) await fetchTasks({ category: viewCategory });
   };
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "linear-gradient(135deg, #0d47a1, #1976d2)",
-        color: "white",
-        textAlign: "center",
-        fontFamily: "Inter, sans-serif",
-      }}
-    >
-      <h1 style={{ fontSize: "2rem", marginBottom: "1rem" }}>Welcome, {user?.name || "User"} 👋</h1>
-      <p style={{ fontSize: "1rem", marginBottom: "2rem" }}>
-        You’re logged into your task dashboard.
-      </p>
+    <div className="dashboard-wrapper">
+      <Sidebar />
 
-      <button
-        onClick={handleLogout}
-        style={{
-          backgroundColor: "#1565c0",
-          color: "white",
-          padding: "0.7rem 1.5rem",
-          border: "none",
-          borderRadius: "5px",
-          cursor: "pointer",
-          fontSize: "1rem",
-          transition: "background 0.3s",
-        }}
-        onMouseOver={(e) => (e.currentTarget.style.backgroundColor = "#0d47a1")}
-        onMouseOut={(e) => (e.currentTarget.style.backgroundColor = "#1565c0")}
-      >
-        Logout
-      </button>
+      <main className="dashboard-main">
+        <Header
+          onAddClick={handleAddTask}
+          onDateFilter={() => console.log("Date filter clicked")}
+        />
+
+        {loading && (
+          <div className="dashboard-loading">Loading...</div>
+        )}
+
+        {!loading && !viewCategory && (
+          <div className="task-grid">
+            {TASK_CATEGORIES.map((cat) => {
+              const summary = tasksSummary.find(
+                (t) => t.category === cat.key
+              ) || { total_hours: 0, completed_hours: 0 };
+
+              return (
+                <TaskCard
+                  key={cat.key}
+                  category={cat.label}
+                  color={cat.color}
+                  totalHours={summary.total_hours}
+                  completedHours={summary.completed_hours}
+                  onClick={() => handleCardClick(cat.key)}
+                />
+              );
+            })}
+          </div>
+        )}
+
+        {!loading && viewCategory && (
+          <TaskList
+            category={viewCategory}
+            tasks={tasks}
+            onBack={() => setViewCategory(null)}
+            onToggle={(id) => console.log("Toggle task:", id)}
+            onDelete={(id) => console.log("Delete task:", id)}
+          />
+        )}
+      </main>
+
+      <AddTaskModal
+        open={showModal}
+        onClose={() => setShowModal(false)}
+        onAdded={handleTaskAdded}
+      />
     </div>
   );
 }

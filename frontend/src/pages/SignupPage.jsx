@@ -1,28 +1,33 @@
+// src/pages/SignupPage.jsx
+import React from "react";
 import { useAuth } from "../contexts/AuthContext";
-import AuthForm from "../components/auth/AuthForm";
 import { useNavigate } from "react-router-dom";
+import AuthLayout from "../components/auth/AuthLayout";
+import AuthForm from "../components/auth/AuthForm";
 
 export default function SignupPage() {
   const { signup, loading, error } = useAuth();
   const navigate = useNavigate();
 
-  const handleSignup = async ({ name, email, password }) => {
-    await signup(name, email, password);
-    if (!error) navigate("/");
+  const handleSignup = async (values) => {
+    await signup(values.name, values.email, values.password);
+    navigate("/"); // navigate to dashboard after signup/login
   };
 
   return (
-    <AuthForm
-      title="Signup"
-      fields={[
-        { name: "name", label: "Full Name", type: "text", placeholder: "Enter your name" },
-        { name: "email", label: "Email", type: "email", placeholder: "Enter your email" },
-        { name: "password", label: "Password", type: "password", placeholder: "Enter a strong password" },
-      ]}
-      onSubmit={handleSignup}
-      loading={loading}
-      error={error}
-      link={{ text: "Already have an account?", label: "Login", to: "/login" }}
-    />
+    <AuthLayout title="Create account" subtitle="It's just few minutes and secure">
+      <AuthForm
+        title="Create your account"
+        fields={[
+          { name: "name", label: "Full name", type: "text", placeholder: "Your full name" },
+          { name: "email", label: "Email", type: "email", placeholder: "you@example.com" },
+          { name: "password", label: "Password", type: "password", placeholder: "Choose a strong password" }
+        ]}
+        onSubmit={handleSignup}
+        loading={loading}
+        error={error}
+        links={[{ to: "/login", text: "Already a member?", label: "Sign in" }]}
+      />
+    </AuthLayout>
   );
 }

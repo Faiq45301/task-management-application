@@ -1,0 +1,77 @@
+.task-card {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.task-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.task-card-body {
+  margin-top: 1.2rem;
+}
+
+.task-hours {
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 0.4rem;
+}
+
+.task-progress-bar {
+  background: rgba(255, 255, 255, 0.3);
+  height: 6px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.task-progress-fill {
+  background: #fff;
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .task-card {
+    min-height: 140px;
+    padding: 1rem;
+  }
+
+  .task-card-title {
+    font-size: 1rem;
+  }
+
+  .task-hours {
+    font-size: 0.9rem;
+  }
+}

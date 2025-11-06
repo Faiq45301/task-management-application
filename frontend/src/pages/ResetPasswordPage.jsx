@@ -1,61 +1,55 @@
-import { useState, useEffect } from "react";
+// src/pages/ResetPasswordPage.jsx
+import React, { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
+import AuthLayout from "../components/auth/AuthLayout";
 import AuthForm from "../components/auth/AuthForm";
 import { AuthAPI } from "../api/auth";
 
 export default function ResetPasswordPage() {
-  const [searchParams] = useSearchParams();
+  const [search] = useSearchParams();
+  const token = search.get("token");
   const navigate = useNavigate();
-  const token = searchParams.get("token");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
 
+  useEffect(() => {
+    if (!token) setError("Invalid reset link");
+  }, [token]);
+
   const handleReset = async ({ newPassword }) => {
-    setLoading(true);
-    setError(null);
+    setLoading(true); setError(null);
     try {
       await AuthAPI.resetPassword({ token, newPassword });
       setSuccess(true);
+      setTimeout(() => navigate("/login"), 2000);
     } catch (err) {
       setError(err.response?.data?.error || "Failed to reset password");
-    } finally {
-      setLoading(false);
-    }
+    } finally { setLoading(false); }
   };
 
-  useEffect(() => {
-    if (success) {
-      const timer = setTimeout(() => navigate("/login"), 2500);
-      return () => clearTimeout(timer);
-    }
-  }, [success, navigate]);
-
-  if (success)
+  if (success) {
     return (
-      <div className="auth-container">
-        <div className="auth-form">
-          <h2>Password Reset Successful 🎉</h2>
-          <p>Redirecting to login...</p>
+      <AuthLayout title="Reset password">
+        <div style={{ textAlign:"center", color:"#fff" }}>
+          <h2>Password reset</h2>
+          <p>Done — redirecting to login...</p>
         </div>
-      </div>
+      </AuthLayout>
     );
+  }
 
   return (
-    <AuthForm
-      title="Reset Password"
-      fields={[
-        {
-          name: "newPassword",
-          label: "New Password",
-          type: "password",
-          placeholder: "Enter your new password",
-        },
-      ]}
-      onSubmit={handleReset}
-      loading={loading}
-      error={error}
-    />
+    <AuthLayout title="Reset password">
+      <AuthForm
+        title="Reset password"
+        fields={[{ name: "newPassword", label: "New password", type: "password", placeholder: "Enter new password" }]}
+        onSubmit={handleReset}
+        loading={loading}
+        error={error}
+        links={[{ to: "/login", text: "Back to", label: "Login" }]}
+      />
+    </AuthLayout>
   );
 }

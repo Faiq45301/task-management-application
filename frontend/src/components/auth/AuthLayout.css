@@ -1,0 +1,68 @@
+/* AuthLayout.css */
+.auth-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-image: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 10%),
+                    radial-gradient(circle at 90% 90%, rgba(255,255,255,0.02), transparent 10%);
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 2.5rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* left hero panel */
+.auth-left {
+  color: rgba(255,255,255,0.92);
+  padding: 2rem;
+}
+.auth-hero-title {
+  font-size: 2.8rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.auth-hero-sub {
+  opacity: 0.9;
+  margin-top: 0.6rem;
+  max-width: 520px;
+  font-size: 1.05rem;
+}
+
+/* card wrapper & card */
+.auth-card-wrapper {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.auth-card {
+  width:100%;
+  max-width:420px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.04);
+  animation: card-enter .5s ease both;
+}
+
+@keyframes card-enter {
+  from { transform: translateY(14px); opacity: 0 }
+  to { transform: translateY(0); opacity: 1 }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .auth-grid { grid-template-columns: 1fr; padding: 0; gap: 1rem; }
+  .auth-left { display:flex; flex-direction:row; justify-content:center; text-align:center; padding:1rem 0; }
+  .auth-hero-title { font-size:1.8rem }
+  .auth-card { margin-top: 0; padding:1.25rem; }
+}
